@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QUANTA STORE | Smart AI Gadgets</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* --- ОСНОВНІ СТИЛІ --- */
+        :root {
+            --primary-black: #050505;
+            --secondary-bg: #111111;
+            --accent-blue: #0055FF;
+            --text-white: #FFFFFF;
+            --text-grey: #B0B0B0;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-black);
+            color: var(--text-white);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 { font-family: 'Montserrat', sans-serif; text-transform: uppercase; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- ХЕДЕР --- */
+        header {
+            background-color: rgba(5, 5, 5, 0.95);
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 5%;
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .logo { font-weight: 900; font-size: 24px; display: flex; align-items: center; gap: 10px; }
+        .logo span { color: var(--accent-blue); }
+
+        nav ul { display: flex; gap: 30px; }
+        nav a:hover { color: var(--accent-blue); text-shadow: 0 0 10px rgba(0,85,255,0.5); }
+
+        /* --- ГОЛОВНИЙ ЕКРАН (HERO) --- */
+        .hero {
+            height: 100vh;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            position: relative;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 85, 255, 0.2) 0%, transparent 70%);
+            padding-top: 80px;
+        }
+        /* Сітка на фоні */
+        .hero::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px; z-index: -1;
+        }
+
+        .hero-content h1 { font-size: 64px; line-height: 1.1; margin-bottom: 20px; }
+        .hero-content h1 span { color: var(--accent-blue); text-shadow: 0 0 30px rgba(0, 85, 255, 0.8); }
+        .hero-content p { font-size: 20px; color: var(--text-grey); max-width: 600px; margin: 0 auto 40px; }
+
+        .btn {
+            display: inline-block; background-color: var(--accent-blue); color: white;
+            padding: 15px 40px; font-weight: 700; font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase; border-radius: 4px; box-shadow: 0 0 20px rgba(0, 85, 255, 0.4);
+        }
+        .btn:hover { background-color: #0044cc; box-shadow: 0 0 40px rgba(0, 85, 255, 0.8); transform: scale(1.05); }
+
+        /* --- ПРО ПРОДУКТ (ABOUT) --- */
+        .about { padding: 100px 10%; background-color: var(--secondary-bg); }
+        .section-title { font-size: 36px; text-align: center; margin-bottom: 60px; }
+        
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .about-text p { margin-bottom: 20px; color: var(--text-grey); font-size: 16px; }
+        
+        .video-block {
+            background-color: #000; border: 1px solid var(--accent-blue);
+            height: 350px; display: flex; align-items: center; justify-content: center;
+            border-radius: 12px; box-shadow: 0 0 30px rgba(0,85,255,0.1); position: relative;
+        }
+        .play-btn { font-size: 50px; color: white; cursor: pointer; transition: 0.3s; }
+        .play-btn:hover { color: var(--accent-blue); transform: scale(1.1); }
+
+        /* --- КАТАЛОГ ГАДЖЕТІВ (PRODUCTS) --- */
+        .products { padding: 100px 10%; }
+        
+        .products-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--glass-bg); border: 1px solid var(--border-color);
+            border-radius: 16px; overflow: hidden; transition: 0.3s; position: relative;
+        }
+        .product-card:hover { transform: translateY(-10px); border-color: var(--accent-blue); box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+
+        .product-img {
+            height: 250px; display: flex; align-items: center; justify-content: center;
+            background: radial-gradient(circle, #222, #000);
+            font-size: 60px; /* Іконка замість фото */
+        }
+        
+        .product-info { padding: 25px; }
+        .product-price { color: var(--accent-blue); font-weight: 700; font-size: 18px; float: right; }
+        .product-info h3 { margin-bottom: 10px; font-size: 22px; }
+        .product-info p { color: var(--text-grey); font-size: 14px; margin-bottom: 20px; }
+        
+        .buy-link { color: white; font-weight: 600; text-transform: uppercase; font-size: 14px; border-bottom: 2px solid var(--accent-blue); padding-bottom: 2px; }
+
+        /* --- ФОРМА ЗАМОВЛЕННЯ --- */
+        .order-section { padding: 100px 10%; background-color: var(--secondary-bg); text-align: center; }
+
+        .form-container {
+            max-width: 600px; margin: 0 auto; background: #080808; padding: 40px;
+            border-radius: 16px; border: 1px solid var(--border-color);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .form-group { margin-bottom: 20px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 14px; color: var(--accent-blue); font-weight: 600; }
+        
+        input, select, textarea {
+            width: 100%; padding: 15px; background-color: #1a1a1a; border: 1px solid #333;
+            color: white; border-radius: 6px; font-family: 'Inter', sans-serif;
+        }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent-blue); }
+
+        button.submit-btn {
+            width: 100%; padding: 15px; background-color: var(--accent-blue); color: white;
+            border: none; font-weight: 700; text-transform: uppercase; cursor: pointer;
+            border-radius: 6px; margin-top: 10px; transition: 0.3s;
+        }
+        button.submit-btn:hover { background-color: white; color: black; }
+
+        /* --- ФУТЕР --- */
+        footer {
+            padding: 40px 10%; border-top: 1px solid var(--border-color);
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 14px; color: var(--text-grey); background-color: #050505;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 36px; }
+            .about-grid { grid-template-columns: 1fr; }
+            header { flex-direction: column; gap: 15px; }
+            footer { flex-direction: column; gap: 20px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <div style="width: 12px; height: 12px; background: #0055FF; transform: rotate(45deg); box-shadow: 0 0 10px #0055FF;"></div>
+            QUANTA
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Головна</a></li>
+                <li><a href="#about">Про Гаджети</a></li>
+                <li><a href="#products">Каталог</a></li>
+                <li><a href="#order">Замовити</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>INTELLIGENCE<br><span>IN YOUR HANDS</span></h1>
+            <p>Смарт-гаджети нового покоління. <br>Штучний інтелект, який розуміє тебе без слів.</p>
+            <a href="#products" class="btn">Обрати девайс</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2 class="section-title">Майбутнє Вже Тут</h2>
+        <div class="about-grid">
+            <div class="video-block">
+                <div class="play-btn">▶</div>
+                <div style="position: absolute; bottom: 20px; color: #aaa; font-size: 14px;">Дивитись презентацію QUANTA VISION</div>
+            </div>
+            <div class="about-text">
+                <h3>Більше ніж просто техніка</h3>
+                <p>Ми не просто створюємо електроніку. Ми інтегруємо потужний AI-асистент "Nexus" у повсякденні речі.</p>
+                <p>Наші гаджети навчаються, адаптуються під ваші звички та передбачають ваші потреби. Від розумних окулярів, що перекладають текст у реальному часі, до домашніх хабів, що керують енергією будинку.</p>
+                <ul style="color: #fff; margin-top: 20px;">
+                    <li style="margin-bottom: 10px;">✓ <strong>Квантова безпека</strong> даних</li>
+                    <li style="margin-bottom: 10px;">✓ <strong>Автономність</strong> до 7 днів</li>
+                    <li>✓ <strong>Еко-матеріали</strong> корпусу</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="products">
+        <h2 class="section-title">Наші Гаджети</h2>
+        <div class="products-grid">
+            
+            <div class="product-card">
+                <div class="product-img">👓</div> <div class="product-info">
+                    <span class="product-price">$599</span>
+                    <h3>Q-Glass Vision</h3>
+                    <p>AR-окуляри з проекцією навігації, перекладом мови та біометрикою.</p>
+                    <a href="#order" class="buy-link">Передзамовити →</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">⌚</div>
+                <div class="product-info">
+                    <span class="product-price">$299</span>
+                    <h3>Neural Watch</h3>
+                    <p>Годинник, що моніторить здоров'я та рівень стресу за допомогою AI.</p>
+                    <a href="#order" class="buy-link">Передзамовити →</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">🔊</div>
+                <div class="product-info">
+                    <span class="product-price">$199</span>
+                    <h3>Nexus Home Hub</h3>
+                    <p>Голосовий асистент та центр керування розумним будинком.</p>
+                    <a href="#order" class="buy-link">Передзамовити →</a>
+                </div>
+            </div>
+
+             <div class="product-card">
+                <div class="product-img">🎧</div>
+                <div class="product-info">
+                    <span class="product-price">$349</span>
+                    <h3>Silence Buds Pro</h3>
+                    <p>Навушники з квантовим шумозаглушенням та перекладом розмови.</p>
+                    <a href="#order" class="buy-link">Передзамовити →</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="order" class="order-section">
+        <h2 class="section-title">Передзамовлення</h2>
+        <p style="color: #888; margin-bottom: 30px;">Станьте першим, хто отримає технології майбутнього.</p>
+        
+        <div class="form-container">
+            <form action="#">
+                <div class="form-group">
+                    <label>Ваше Ім'я</label>
+                    <input type="text" placeholder="Олександр..." required>
+                </div>
+                <div class="form-group">
+                    <label>Контактний Email</label>
+                    <input type="email" placeholder="email@gmail.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Оберіть Гаджет</label>
+                    <select>
+                        <option>Q-Glass Vision ($599)</option>
+                        <option>Neural Watch ($299)</option>
+                        <option>Nexus Home Hub ($199)</option>
+                        <option>Silence Buds Pro ($349)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Спосіб доставки</label>
+                    <select>
+                        <option>Нова Пошта (Відділення)</option>
+                        <option>Кур'єр QUANTA (Київ)</option>
+                        <option>Самовивіз з шоуруму</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">Оформити замовлення</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div>
+            <strong>QUANTA STORE</strong><br>
+            Київ, вул. Інновацій, 1 <br>
+            <span style="font-size: 12px; color: #555;">Офіційний дистриб'ютор майбутнього</span>
+        </div>
+        <div>
+            <a href="#">Instagram</a> &nbsp;|&nbsp; <a href="#">YouTube</a>
+        </div>
+        <div>
+            &copy; 2025 QUANTA.
+        </div>
+    </footer>
+
+</body>
+</html>
